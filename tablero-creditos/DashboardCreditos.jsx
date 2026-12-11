@@ -603,8 +603,8 @@ function Modal({ open, onClose, title, subtitle, children, footer, size = 'max-w
 const btn = {
   primary: 'inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
   secondary: 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-  dangerOutline: 'inline-flex items-center justify-center gap-2 rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-medium text-rose-700 shadow-sm hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2',
-  danger: 'inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2',
+  dangerOutline: 'inline-flex items-center justify-center gap-2 rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-medium text-rose-700 shadow-sm hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+  danger: 'inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
 };
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20';
 
@@ -1040,6 +1040,10 @@ export default function DashboardCreditos() {
   const [editing, setEditing] = useState(null);
   const [importOpen, setImportOpen] = useState(false);
   const [toDelete, setToDelete] = useState(null);
+  const puedeEditar = true; // en el artefacto depende del permiso de quien lo abre
+  const [seleccion, setSeleccion] = useState(() => new Set());
+  const [borradoMasivo, setBorradoMasivo] = useState(null); // { ids, todos }
+  const [textoConfirmacion, setTextoConfirmacion] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -1142,6 +1146,50 @@ export default function DashboardCreditos() {
     }
     setFormOpen(false);
     setEditing(null);
+  };
+
+  // Quita de la selección a los clientes que ya no existen.
+  useEffect(() => {
+    setSeleccion((sel) => {
+      if (!sel.size) return sel;
+      const vigentes = new Set(clientes.map((c) => c.id));
+      const nueva = new Set([...sel].filter((id) => vigentes.has(id)));
+      return nueva.size === sel.size ? sel : nueva;
+    });
+  }, [clientes]);
+
+  const alternarSeleccion = (id) =>
+    setSeleccion((sel) => {
+      const nueva = new Set(sel);
+      if (nueva.has(id)) nueva.delete(id);
+      else nueva.add(id);
+      return nueva;
+    });
+  const idsPagina = pagina.map((c) => c.id);
+  const seleccionadosEnPagina = idsPagina.filter((id) => seleccion.has(id)).length;
+  const alternarPagina = () =>
+    setSeleccion((sel) => {
+      const nueva = new Set(sel);
+      if (seleccionadosEnPagina === idsPagina.length) idsPagina.forEach((id) => nueva.delete(id));
+      else idsPagina.forEach((id) => nueva.add(id));
+      return nueva;
+    });
+  const seleccionarFiltrados = () => setSeleccion(new Set(filtrados.map((c) => c.id)));
+  const limpiarSeleccion = () => setSeleccion(new Set());
+
+  const pedirBorradoMasivo = (ids, todos) => {
+    if (!ids.length) return;
+    setTextoConfirmacion('');
+    setBorradoMasivo({ ids, todos });
+  };
+
+  const eliminarVarios = () => {
+    const ids = new Set(borradoMasivo.ids);
+    setClientes((list) => list.filter((c) => !ids.has(c.id)));
+    notify(ids.size === 1 ? 'Se eliminó 1 cliente.' : `Se eliminaron ${ids.size} clientes.`);
+    setSeleccion(new Set());
+    setBorradoMasivo(null);
+    setPage(1);
   };
 
   const eliminarCliente = () => {
@@ -1335,13 +1383,47 @@ export default function DashboardCreditos() {
               {hayFiltros && <button type="button" className={btn.secondary} onClick={limpiarFiltros} title="Limpiar filtros"><X className="h-4 w-4" /><span className="lg:hidden xl:inline">Limpiar</span></button>}
               <button type="button" className={btn.secondary} onClick={exportarExcel} title="Exportar lista filtrada a Excel"><Download className="h-4 w-4" />Excel</button>
               <button type="button" className={btn.secondary} onClick={exportarCSV} title="Exportar lista filtrada a CSV"><Download className="h-4 w-4" />CSV</button>
+              {puedeEditar && (
+                <button type="button" className={btn.dangerOutline} onClick={() => pedirBorradoMasivo(filtrados.map((c) => c.id), true)} disabled={!filtrados.length} title={hayFiltros ? 'Eliminar todos los clientes que coinciden con los filtros' : 'Eliminar todos los clientes'}>
+                  <Trash2 className="h-4 w-4" />{hayFiltros ? `Eliminar filtrados (${filtrados.length})` : 'Eliminar todos'}
+                </button>
+              )}
             </div>
           </div>
+
+          {puedeEditar && seleccion.size > 0 && (
+            <div className="flex flex-col gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-rose-900">
+                <span><strong>{seleccion.size}</strong> {seleccion.size === 1 ? 'cliente seleccionado' : 'clientes seleccionados'}</span>
+                {seleccion.size < filtrados.length && (
+                  <button type="button" onClick={seleccionarFiltrados} className="font-medium text-blue-700 hover:underline">Seleccionar los {filtrados.length} {hayFiltros ? 'filtrados' : 'clientes'}</button>
+                )}
+                <button type="button" onClick={limpiarSeleccion} className="font-medium text-slate-600 hover:underline">Quitar selección</button>
+              </div>
+              <button type="button" className={btn.danger} onClick={() => pedirBorradoMasivo([...seleccion], false)}>
+                <Trash2 className="h-4 w-4" />Eliminar seleccionados ({seleccion.size})
+              </button>
+            </div>
+          )}
 
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-sm">
               <thead className="bg-slate-50">
                 <tr>
+                  {puedeEditar && (
+                    <th scope="col" className="w-10 px-3 py-3 text-left">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-rose-600"
+                        checked={idsPagina.length > 0 && seleccionadosEnPagina === idsPagina.length}
+                        ref={(el) => { if (el) el.indeterminate = seleccionadosEnPagina > 0 && seleccionadosEnPagina < idsPagina.length; }}
+                        onChange={alternarPagina}
+                        disabled={!idsPagina.length}
+                        aria-label="Seleccionar todos los de esta página"
+                        title="Seleccionar todos los de esta página"
+                      />
+                    </th>
+                  )}
                   {COLUMNAS.map((col) => (
                     <th key={col.key} scope="col" aria-sort={sort.key === col.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} className={`whitespace-nowrap px-4 py-3 font-semibold text-slate-600 ${col.numeric ? 'text-right' : 'text-left'}`}>
                       <button type="button" onClick={() => toggleSort(col.key)} className={`inline-flex items-center gap-1 hover:text-slate-900 ${col.numeric ? 'flex-row-reverse' : ''}`}>
@@ -1354,7 +1436,12 @@ export default function DashboardCreditos() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {pagina.map((c) => (
-                  <tr key={c.id} className="group hover:bg-slate-50">
+                  <tr key={c.id} className={`group ${seleccion.has(c.id) ? 'bg-rose-50/60' : ''} hover:bg-slate-50`}>
+                    {puedeEditar && (
+                      <td className="w-10 px-3 py-3">
+                        <input type="checkbox" className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-rose-600" checked={seleccion.has(c.id)} onChange={() => alternarSeleccion(c.id)} aria-label={`Seleccionar a ${c.nombre}`} />
+                      </td>
+                    )}
                     <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-600">{formatDate(c.fechaRegistro)}</td>
                     <td className="px-4 py-3">
                       <p className="whitespace-nowrap font-medium text-slate-900">{c.nombre}</p>
@@ -1380,7 +1467,7 @@ export default function DashboardCreditos() {
                 ))}
                 {pagina.length === 0 && (
                   <tr>
-                    <td colSpan={COLUMNAS.length + 1} className="px-4 py-16 text-center">
+                    <td colSpan={COLUMNAS.length + 2} className="px-4 py-16 text-center">
                       <Search className="mx-auto h-8 w-8 text-slate-300" />
                       <p className="mt-2 font-medium text-slate-700">{clientes.length ? 'Ningún cliente coincide con los filtros' : 'Aún no hay clientes'}</p>
                       <p className="mt-1 text-sm text-slate-500">{clientes.length ? 'Prueba con otra búsqueda o limpia los filtros.' : 'Crea uno nuevo o carga un archivo Excel/CSV.'}</p>
@@ -1459,6 +1546,41 @@ export default function DashboardCreditos() {
         }
       >
         <p className="text-sm text-slate-600">¿Seguro que quieres eliminar a <strong className="text-slate-900">{toDelete?.nombre}</strong> (C.C. {toDelete?.cedula})? Esta acción no se puede deshacer.</p>
+      </Modal>
+
+      <Modal
+        open={!!borradoMasivo}
+        onClose={() => setBorradoMasivo(null)}
+        size="max-w-md"
+        title={borradoMasivo?.todos ? (hayFiltros ? 'Eliminar clientes filtrados' : 'Eliminar todos los clientes') : 'Eliminar clientes seleccionados'}
+        footer={
+          <>
+            <button type="button" className={btn.secondary} onClick={() => setBorradoMasivo(null)}>Cancelar</button>
+            <button type="button" className={btn.danger} onClick={eliminarVarios} disabled={borradoMasivo?.todos && textoConfirmacion.trim().toUpperCase() !== 'ELIMINAR'}>
+              <Trash2 className="h-4 w-4" />Eliminar {borradoMasivo?.ids.length}
+            </button>
+          </>
+        }
+      >
+        <div className="space-y-3 text-sm text-slate-600">
+          <p>
+            ¿Seguro que quieres eliminar <strong className="text-slate-900">{borradoMasivo?.ids.length === 1 ? '1 cliente' : `${borradoMasivo?.ids.length} clientes`}</strong>
+            {borradoMasivo?.todos ? (hayFiltros ? ' (todos los que coinciden con la búsqueda y los filtros actuales)' : ' (la lista completa)') : ' seleccionados'}? Esta acción no se puede deshacer.
+          </p>
+          {!borradoMasivo?.todos && borradoMasivo && (
+            <ul className="max-h-32 overflow-y-auto rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700 ring-1 ring-slate-200">
+              {clientes.filter((c) => borradoMasivo.ids.includes(c.id)).slice(0, 50).map((c) => <li key={c.id}>{c.nombre} · C.C. {c.cedula}</li>)}
+              {borradoMasivo.ids.length > 50 && <li className="text-slate-500">y {borradoMasivo.ids.length - 50} más…</li>}
+            </ul>
+          )}
+          {borradoMasivo?.todos && (
+            <label className="block">
+              <span className="text-slate-700">Escribe <strong>ELIMINAR</strong> para confirmar:</span>
+              <input className={`${inputCls} mt-1`} value={textoConfirmacion} onChange={(e) => setTextoConfirmacion(e.target.value)} autoComplete="off" />
+            </label>
+          )}
+          <p className="text-xs text-slate-500">Consejo: exporta a Excel antes si quieres conservar una copia.</p>
+        </div>
       </Modal>
 
       <Modal

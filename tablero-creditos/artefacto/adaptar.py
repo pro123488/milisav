@@ -154,6 +154,13 @@ rep('''  const guardarCliente = (data) => {
       escribir([{ id: cliente.id, cliente }]);
       notify(`Cliente «${data.nombre}» creado.`);
     }''')
+rep("  const puedeEditar = true; // en el artefacto depende del permiso de quien lo abre\n", '')
+rep('''  const eliminarVarios = () => {
+    const ids = new Set(borradoMasivo.ids);
+    setClientes((list) => list.filter((c) => !ids.has(c.id)));''', '''  const eliminarVarios = () => {
+    const ids = new Set(borradoMasivo.ids);
+    setClientes((list) => list.filter((c) => !ids.has(c.id)));
+    escribir([...ids].map((id) => ({ id, borrar: true })));''')
 rep('    setClientes((list) => list.filter((c) => c.id !== toDelete.id));', '''    setClientes((list) => list.filter((c) => c.id !== toDelete.id));
     escribir([{ id: toDelete.id, borrar: true }]);''')
 rep('''    setClientes(base);
@@ -201,7 +208,7 @@ rep('''<Trash2 className="h-4 w-4" /></button>
                     </td>''', '''<Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>}''')
-rep('<td colSpan={COLUMNAS.length + 1}', '<td colSpan={COLUMNAS.length + (puedeEditar ? 1 : 0)}')
+rep('<td colSpan={COLUMNAS.length + 2}', '<td colSpan={COLUMNAS.length + (puedeEditar ? 2 : 0)}')
 rep('''<p className="mt-2 font-medium text-slate-700">{clientes.length ? 'Ningún cliente coincide con los filtros' : 'Aún no hay clientes'}</p>
                       <p className="mt-1 text-sm text-slate-500">{clientes.length ? 'Prueba con otra búsqueda o limpia los filtros.' : 'Crea uno nuevo o carga un archivo Excel/CSV.'}</p>''', '''<p className="mt-2 font-medium text-slate-700">{modo === 'cargando' ? 'Cargando clientes…' : clientes.length ? 'Ningún cliente coincide con los filtros' : 'Aún no hay clientes'}</p>
                       {modo !== 'cargando' && <p className="mt-1 text-sm text-slate-500">{clientes.length ? 'Prueba con otra búsqueda o limpia los filtros.' : puedeEditar ? 'Crea uno con «Nuevo cliente» o carga un archivo Excel/CSV.' : 'Cuando el equipo registre clientes aparecerán aquí.'}</p>}''')
