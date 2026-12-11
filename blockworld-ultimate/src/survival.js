@@ -52,7 +52,7 @@ export class Survival {
     this.health = Math.max(0, this.health - dmg);
     this.invuln = type === 'void' ? 0 : 0.55;
     this.exhaustion += 0.1;
-    g.ui.damageFlash();
+    g.ui.damageFlash(); g.touch && g.touch.buzz(45);
     g.audio && g.audio.play(type === 'fall' ? 'fall' : 'hurt');
     if (source && source.x !== undefined) {
       // retroceso

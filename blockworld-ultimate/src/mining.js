@@ -152,6 +152,7 @@ export class Mining {
     for (const d of drops) g.dropItem({ i: d.id, n: d.n, d: 0 }, cx, cy, cz);
     g.particles.emit(cx, cy, cz, tileAverageColor(block.tiles[2]), 14, 3.2, 0.8);
     g.audio && g.audio.blockSound('break', block.sound, cx, cy, cz);
+    g.touch && g.touch.buzz(12);
     if (!creative) {
       if (tool && block.hardness > 0) {
         const broke = g.inventory.damageSelected(block.tool === tool.type ? 1 : 2);

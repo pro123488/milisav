@@ -2,7 +2,7 @@
 // Cambiar CHUNK_SIZE / WORLD_HEIGHT / SEA_LEVEL rompe la compatibilidad de los mundos guardados.
 
 export const GAME_NAME = 'BLOCKWORLD ULTIMATE';
-export const VERSION = '0.6.1 (Fase 6 + móvil)';
+export const VERSION = '0.6.2';
 /** Se guarda con cada mundo. Si cambia el generador, los chunks sin modificar se regenerarían distinto. */
 export const GENERATOR_VERSION = 4; // 2: aldeas (Fase 3) · 3: santuarios de jefes (Fase 4) · 4: santuarios corregidos
 
@@ -35,6 +35,9 @@ export const DEFAULT_SETTINGS = {
   touchControls: 'auto',  // controles táctiles: auto (teléfonos y tabletas) | on | off
   touchSensitivity: 1.0,
   touchFullscreen: true,  // pantalla completa al jugar con controles táctiles
+  vibration: true,        // vibración corta en el teléfono al recibir daño y romper bloques
+  showGoals: true,        // objetivo guía en el HUD
+  autoQuality: true,      // baja la resolución interna si el juego va lento
   fancyLeaves: false,
 };
 

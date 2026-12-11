@@ -25,6 +25,9 @@ const OPTION_TOGGLES = [
   { key: 'invertY', label: 'Invertir eje Y del ratón' },
   { key: 'showFps', label: 'Mostrar FPS' },
   { key: 'touchFullscreen', label: 'Pantalla completa al jugar con controles táctiles' },
+  { key: 'vibration', label: 'Vibración en el teléfono (daño y bloques rotos)' },
+  { key: 'showGoals', label: 'Mostrar el objetivo guía (🎯)' },
+  { key: 'autoQuality', label: 'Calidad automática (baja la resolución si el juego va lento)' },
 ];
 
 /** Panel de opciones reutilizable (menú principal y pausa). onChange(key, value) se llama al instante. */

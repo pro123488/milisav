@@ -38,7 +38,7 @@ Opciones de depuración por URL: `?autostart=survival|creative|adventure|peacefu
 ### Pruebas automáticas
 
 ```bash
-npm test                        # 43 + 32 + 19 + 29 + 9 + 22 pruebas de lógica: terreno, luz, inventario, crafteo, física, raycast, mallado,
+npm test                        # 43 + 32 + 20 + 29 + 9 + 22 + 2 pruebas de lógica: terreno, luz, inventario, crafteo, física, raycast, mallado,
                                 #   guardado, formas, fluidos, colocación, aldeas sin costuras, A*, comercio, aldeanos, efectos,
                                 #   alquimia, santuarios sin costuras, combates de jefes simulados, Dimensión Oscura y portales,
                                 #   energía (cables, repetidores, inversores, pistones, dispensador, tolva, cosechadora),
@@ -134,6 +134,7 @@ Leyenda: ✅ hecho y probado · 🟡 hecho de forma simplificada · ❌ no imple
 | **Automatización** (Fase 6) | ✅/🟡 | Lámpara de energía (luz 15); puertas, trampillas y puertas de valla automáticas (la **puerta de hierro** ya solo se abre con energía); **pistón** que empuja hasta 12 bloques, al jugador y a las criaturas; **dispensador** (cubos, abono, semillas, bolas de nieve o soltar objetos); **tolva** que recoge objetos sueltos y los pasa entre cofres, dispensadores, tolvas y hornos; **cosechadora** que recoge y replanta 3×3 cultivos maduros → granjas automáticas. 🟡 Pistones solo horizontales y no pegajosos. |
 | **Raíles y vehículos** (Fase 6) | ✅ | Raíles que toman solos su forma (rectos, 4 curvas, 4 rampas), raíles propulsores que aceleran con energía y frenan sin ella; **vagoneta** montable que sigue la vía por curvas y rampas con inercia, rozamiento y empuje del pasajero; **barca** que flota, rema y gira. Se recogen con dos golpes y se guardan con el mundo. |
 | **Teléfonos y tabletas** | ✅/🟡 | Controles táctiles que se activan solos sin ratón: joystick, arrastrar para mirar, tocar para usar, mantener para romper, botones de saltar/agacharse/romper/usar y de menú, inventario con toques (la mitad, mover rápido), pantallas en dos columnas en horizontal, pantalla completa y ajustes de rendimiento. Ver [`docs/movil.md`](docs/movil.md). 🟡 Probado con emulación de Chromium, no en teléfonos reales. |
+| **Objetivo guía, calidad automática y vibración** | ✅ | El HUD muestra la siguiente meta (🎯) según los logros que faltan: madera, mesa, pico, aldea, comercio, hierro… hasta los jefes y la Dimensión Oscura (no en Creativo). Si el juego va lento, la resolución interna baja sola (y vuelve a subir si sobra). En teléfonos Android, vibración corta al recibir daño y al romper bloques. Las tres se pueden quitar en Opciones. |
 | Multijugador | ❌ | Fuera de alcance (necesita un servidor; ver `docs/PLAN.md`). |
 
 ## Estructura del proyecto

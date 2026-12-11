@@ -40,6 +40,8 @@ import { Minecart, Boat } from './vehicles.js';
 import { facingFromVector } from './shapes.js';
 import { AudioEngine } from './audio.js';
 import { TouchControls, touchWanted, isTouchDevice } from './touch.js';
+import { nextGoal } from './goals.js';
+import { AutoQuality } from './quality.js';
 import { raycastBlocks } from './raycast.js';
 import { chunkKey } from './chunk.js';
 import { rollLoot } from './structures.js';
@@ -58,7 +60,9 @@ export class Game {
     this.settings = settings;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     // en teléfonos y tabletas, menos píxeles (pantallas de densidad 3 con GPU modesta)
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice() ? 1 : 1.5));
+    this._maxPR = Math.min(window.devicePixelRatio || 1, isTouchDevice() ? 1 : 1.5);
+    this.renderer.setPixelRatio(this._maxPR);
+    this.quality = new AutoQuality(this._maxPR);
     this.renderer.autoClear = false;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(settings.fov, 1, 0.07, 1400);
@@ -236,6 +240,7 @@ export class Game {
     this.state = 'playing';
     if (this.settings.renderDistance !== w.renderDistance) w.setRenderDistance(this.settings.renderDistance);
     if (meta.genVersion !== undefined && meta.genVersion !== GENERATOR_VERSION) this.ui.toast('Este mundo se creó con otra versión del generador: el terreno nuevo podría no encajar.');
+    this.refreshGoal();
     return true;
   }
 
@@ -394,7 +399,9 @@ export class Game {
       case 'renderDistance': if (this.world) this.world.setRenderDistance(v); break;
       case 'masterVolume': case 'musicVolume': this.audio.applyVolumes(); break;
       case 'particles': if (this.particles) this.particles.enabled = v; break;
-      case 'touchControls': this.touch.setActive(touchWanted(this.settings)); break;
+      case 'touchControls': this.touch.setActive(touchWanted(this.settings)); this.refreshGoal(); break;
+      case 'showGoals': this.refreshGoal(); break;
+      case 'autoQuality': if (!v) { this.renderer.setPixelRatio(this._maxPR); this._resize(); } break;
       case 'fancyLeaves': if (this.world) { this.world.fancyLeaves = v; for (const c of this.world.chunks.values()) c.meshDirty = true; } break;
       default: break;
     }
@@ -404,6 +411,7 @@ export class Game {
     this.mode = m; this.meta.mode = m;
     this.player.allowFlying = m === 'creative';
     if (m !== 'creative') this.player.flying = false;
+    this.refreshGoal();
   }
   setDifficulty(d) {
     this.difficulty = d; this.meta.difficulty = d;
@@ -480,6 +488,13 @@ export class Game {
     this.achievements.add(id);
     const a = ACHIEVEMENTS.find((x) => x.id === id);
     if (a) { this.ui.toast(`🏆 Logro: ${a.name} — ${a.desc}`, 5000); this.audio.play('levelup'); }
+    this.refreshGoal();
+  }
+  /** Objetivo guía del HUD: la siguiente meta pendiente (no en Creativo, ni con la opción desactivada). */
+  refreshGoal() {
+    if (!this.ui || !this.achievements) return;
+    const gl = this.settings.showGoals !== false && this.mode !== 'creative' && this.state !== 'menu' ? nextGoal(this.achievements, this.touch && this.touch.active) : null;
+    this.ui.setGoal(gl ? `🎯 ${gl.text}` : null);
   }
 
   /** Se llama al obtener un objeto (recoger, fabricar, fundir...). Desbloquea recetas y logros. */
@@ -1364,7 +1379,17 @@ export class Game {
   frame(dt) {
     this.elapsed += dt;
     const fs = this.frameStats; fs.acc += dt; fs.frames++;
-    if (fs.acc >= 0.5) { fs.fps = Math.round(fs.frames / fs.acc); fs.frames = 0; fs.acc = 0; }
+    if (fs.acc >= 0.5) {
+      fs.fps = Math.round(fs.frames / fs.acc); fs.frames = 0; fs.acc = 0;
+      // calidad automática: menos resolución interna si va lento, más si sobra (solo jugando)
+      if (this.state === 'playing' && this.settings.autoQuality !== false) {
+        const s = this.quality.sample(fs.fps, this.renderer.getPixelRatio());
+        if (s) {
+          this.renderer.setPixelRatio(s); this._resize();
+          if (!this._qualityToast && s < this._maxPR) { this._qualityToast = true; this.ui.toast('⚙ Calidad ajustada para que el juego vaya más fluido', 3000); }
+        }
+      }
+    }
     this.touch.update();
     const w = this.world;
     if (!w) { this.renderer.clear(); return; }

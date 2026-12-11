@@ -172,6 +172,15 @@ await withPage('index.html?autostart=survival&rd=2&seed=movil2&type=flat&mobs=no
     return { w: innerWidth, hbL: Math.round(hb.left), hbR: Math.round(hb.right), stL: Math.round(st.left), stR: Math.round(st.right), jumpOver: overlap(hb, j), useOver: overlap(hb, u), state: window.__game.state };
   });
   await page.screenshot({ path: S + '/m3_portrait.png' });
+  const extra = await page.evaluate(async () => {
+    const g = window.__game; let vib = 0;
+    navigator.vibrate = () => { vib++; return true; };
+    const goal = document.querySelector('.hud-goal');
+    g.survival.invuln = 0; g.survival.damage(2, 'mob');
+    await new Promise((r) => setTimeout(r, 100));
+    return { goal: goal && !goal.classList.contains('hidden') ? goal.textContent : null, vib };
+  });
+  ok('objetivo guía con la pista táctil y vibración al recibir daño', /🎯 .*dedo/.test(extra.goal || '') && extra.vib >= 1, JSON.stringify(extra));
   ok('en vertical la barra rápida y los corazones caben y los botones no los tapan', lay.hbL >= 0 && lay.hbR <= lay.w && lay.stL >= 0 && lay.stR <= lay.w && !lay.jumpOver && !lay.useOver && lay.state === 'playing', JSON.stringify(lay));
   // inventario en vertical (Creativo): todo dentro del panel, también la columna de armadura
   await page.evaluate(() => { const g = window.__game; g.setMode('creative'); g.openInventory(); });

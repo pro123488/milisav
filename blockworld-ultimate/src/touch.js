@@ -145,6 +145,12 @@ export class TouchControls {
     if (this.crouchBtn) this.crouchBtn.classList.remove('latched');
   }
 
+  /** Vibración corta (Android; en iPhone el navegador no la tiene). */
+  buzz(ms) {
+    if (!this.active || this.game.settings.vibration === false) return;
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sin vibración */ }
+  }
+
   /** Suelta todo (al pausar, abrir una pantalla o perder el foco). */
   reset() {
     const ctl = this.ctl;

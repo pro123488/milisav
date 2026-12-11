@@ -77,6 +77,7 @@ export class UI {
     this._buildHotbar();
     this.tooltip = el('div', 'tooltip hidden'); document.body.append(this.tooltip);
     this.compassEl = el('div', 'hud-compass hidden'); this.hud.append(this.compassEl);
+    this.goalEl = el('div', 'hud-goal hidden'); this.hud.append(this.goalEl);
     this.effectsEl = el('div', 'effects-hud'); this.hud.append(this.effectsEl);
     // Barra de vida de jefe
     this.bossEl = el('div', 'boss-bar hidden', null, el('div', 'boss-name'), el('div', 'boss-track', null, el('div', 'boss-fill')), el('div', 'boss-phase'));
@@ -89,6 +90,12 @@ export class UI {
     this.bossEl.children[0].textContent = info.name;
     this.bossEl.children[1].firstChild.style.width = Math.max(0, Math.min(100, info.frac * 100)).toFixed(1) + '%';
     this.bossEl.children[2].textContent = info.phase || '';
+  }
+  /** Objetivo guía (null = ocultar). */
+  setGoal(text) {
+    if (!text) { this.goalEl.classList.add('hidden'); return; }
+    if (this.goalEl.textContent !== text) { this.goalEl.textContent = text; this.goalEl.classList.remove('pop'); void this.goalEl.offsetWidth; this.goalEl.classList.add('pop'); }
+    this.goalEl.classList.remove('hidden');
   }
   /** Texto de la brújula de aldeas (null = ocultar). */
   setCompass(text) {
@@ -175,6 +182,7 @@ export class UI {
     // Destello de daño y agua
     if (this._flash > 0) { this._flash = Math.max(0, this._flash - dt * 2.5); }
     this.dmgFlash.style.opacity = this._flash * 0.55;
+    this.goalEl.style.visibility = this.debug ? 'hidden' : ''; // la depuración (F3) ocupa esa esquina
     const fl = g.headFluid;
     this.waterTint.style.opacity = fl ? 1 : 0;
     this.waterTint.className = fl === 2 ? 'lava' : '';

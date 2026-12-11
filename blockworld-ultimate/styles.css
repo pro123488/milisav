@@ -306,3 +306,11 @@ body.touch .hud-compass { top: 100px; }
   .slot { width: 34px; height: 34px; } .slot img.icon { width: 24px; height: 24px; }
   .slot.hot { width: 36px; height: 36px; } .catalog { grid-template-columns: repeat(auto-fill, 34px); }
 }
+
+/* Objetivo guía */
+.hud-goal { position: absolute; left: 10px; top: 10px; max-width: min(380px, 62vw); background: rgba(10,12,20,.6); border-left: 3px solid var(--acc2); border-radius: 4px; padding: 5px 10px; font: 600 13px/1.35 var(--ui-font); color: #f2e6c0; text-shadow: 0 1px 0 #000; pointer-events: none; }
+.hud-goal.hidden { display: none; }
+.hud-goal.pop { animation: pop .35s; }
+.effects-hud { top: 58px; }
+body.touch .hud-goal { top: 56px; left: 8px; font-size: 12px; }
+body.touch .effects-hud { top: 100px; }
