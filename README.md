@@ -9,7 +9,8 @@ igual en cualquier lugar (doble clic en tu computador, GitHub Pages, Netlify, Ve
 conexión para las tipografías. Usa el estilo **Nebulosa** (azul noche con magenta y turquesa).
 
 **Secciones:** menú flotante · inicio con selector «Comprar / Vender / Financiar» (abre WhatsApp) · cinta animada ·
-servicios (lista) · **simulador de cuota con las 3 mejores tasas de banco** · cómo funciona (5 pasos) · tu ejecutivo ·
+servicios (lista) · **Financiación y Crédito de Vivienda** (crédito hipotecario, leasing y compra de cartera, con simulador de
+cuota y las 3 mejores tasas de banco) · cómo funciona (5 pasos) · tu ejecutivo ·
 propiedades · testimonios (opcional) · trabaja con nosotros · preguntas frecuentes · contacto (formulario → WhatsApp) · pie (con botón
 «Pausar animaciones»).
 
@@ -32,6 +33,9 @@ python3 -m http.server 8000
 ```
 
 ## Simulador y tasas de banco
+
+Está en la sección **«Financiación y Crédito de Vivienda»**. El botón **«Solicitar asesoría financiera por WhatsApp»**
+envía los datos calculados (tipo de crédito, valor, monto a financiar, plazo, tasa y cuota estimada).
 
 - Campos: **valor del inmueble**, **valor exacto a financiar** (el cliente escribe el monto; debajo se muestra a qué
   porcentaje del inmueble equivale), plazo y tasa.
@@ -70,6 +74,7 @@ En el bloque **`DATOS EDITABLES`** (cerca del final de `index.html`) hay instruc
   bloque. Si mezclas Venta y Alquiler aparecen los filtros. Si la lista queda vacía, la sección invita a ver las
   propiedades en Instagram. Los datos salen de lo que dicen las publicaciones: si un precio o un dato no aparece, es porque
   la publicación no lo dice. Revisa que sigan disponibles.
+  Cada tarjeta tiene el botón **«Agendar visita»**, que abre WhatsApp con el nombre y la ubicación de la propiedad.
   El servicio «Propiedades en Colombia y exterior» también lleva directo al Instagram.
 - **`TESTIMONIOS`**: agrega testimonios **reales** (con permiso de la persona). Mientras esté vacío, la sección no aparece.
 - **`SIM`**: valores iniciales del simulador (moneda, valor, porcentaje y plazo).

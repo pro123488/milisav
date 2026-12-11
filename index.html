@@ -192,6 +192,7 @@ section[id] { scroll-margin-top: -76px; }
 .btn-sm { padding: 10px 18px; font-size: .9rem; }
 .btn-lg { padding: 17px 32px; font-size: 1.02rem; }
 .btn-block { width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 400px) { #sim-cta { padding-inline: 16px; gap: 8px; font-size: .93rem; } }
 .btn-lime { background: var(--ac); color: var(--ac-ink); box-shadow: 0 10px 40px -10px var(--ac-a70); }
 .btn-lime:hover { background: var(--ac-hi); box-shadow: 0 14px 50px -8px var(--ac-a70); }
 .btn-white { background: var(--dk-fg); color: var(--dk); }
@@ -320,6 +321,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--dk-fg); outline-off
 .sim-intro > p:not(.tag) { margin-top: 18px; max-width: 480px; font-size: 1.08rem; color: var(--dk-muted); }
 .sim-points { display: grid; gap: 14px; margin-top: 28px; }
 .sim-points li { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; color: var(--dk-t80); text-wrap: pretty; }
+.sim-points small { display: block; margin-top: 3px; font-size: .95rem; font-weight: 500; color: var(--dk-muted); }
 .sim-points .icon { flex: none; margin-top: 1px; width: 24px; height: 24px; padding: 4px; border-radius: var(--r-circle); background: var(--ac-a14); color: var(--ac-on-dk); }
 .sim-grid .sim, .sim-grid .banks { width: min(100%, 640px); justify-self: center; }
 
@@ -1005,12 +1007,12 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
         <article class="svc-row spot reveal">
           <span class="svc-ico"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
           <div class="svc-main"><span class="svc-tag">Compra</span><h3>Comprar tu vivienda</h3><p>Encuentra la propiedad que encaja con tu presupuesto, tu zona y tu momento de vida.</p></div>
-          <a class="b-link" href="#contacto" data-interest="Comprar una vivienda" aria-label="Consultar: Comprar tu vivienda">Consultar <span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a class="b-link" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20asesor%C3%ADa%20para%20comprar%20una%20vivienda." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Comprar tu vivienda (se abre en una pestaña nueva)">Consultar <span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </article>
         <article class="svc-row spot reveal">
           <span class="svc-ico"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
           <div class="svc-main"><span class="svc-tag">Venta</span><h3>Vender tu propiedad</h3><p>Conectamos con los compradores indicados, claridad en cada paso, visibilidad, experiencia y respaldo.</p></div>
-          <a class="b-link" href="#contacto" data-interest="Vender mi propiedad" aria-label="Consultar: Vender tu propiedad">Consultar <span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a class="b-link" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20asesor%C3%ADa%20para%20vender%20mi%20propiedad." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Vender tu propiedad (se abre en una pestaña nueva)">Consultar <span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </article>
         <article class="svc-row spot reveal">
           <span class="svc-ico"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span>
@@ -1043,13 +1045,13 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
     <div class="glow" style="width:480px;height:480px;left:-200px;bottom:-200px;background:radial-gradient(circle,var(--mesh-2),transparent 65%)" aria-hidden="true"></div>
     <div class="container sim-grid">
       <header class="sim-intro reveal">
-        <p class="tag tag-d">Financiamiento</p>
-        <h2 id="sim-sec-title">Haz tus números, <span class="grad">sin afanes.</span></h2>
-        <p>Escribe el valor del inmueble y cuánto quieres financiar. Elige una de las 3 mejores tasas de banco o escribe la tuya, y mira tu cuota estimada.</p>
+        <p class="tag tag-d">Asesoría financiera</p>
+        <h2 id="sim-sec-title">Financiación y <span class="grad">Crédito de Vivienda</span></h2>
+        <p>Te ayudamos a conseguir el crédito para tu vivienda: comparamos opciones con los bancos y te acompañamos en el trámite. Simula tu cuota y, si quieres, revisamos tus números contigo.</p>
         <ul class="sim-points">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Tasas de referencia de varios bancos</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Cálculo indicativo, sin compromiso</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Si quieres, revisamos tus números con un ejecutivo por WhatsApp</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> <span>Crédito hipotecario<small>Financia la compra de tu vivienda nueva o usada, a largo plazo.</small></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> <span>Leasing habitacional<small>El banco compra la vivienda y tú la pagas con un canon mensual, con opción de compra al final.</small></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg> <span>Compra de cartera<small>Pasa tu crédito actual a otro banco con mejor tasa o condiciones.</small></span></li>
         </ul>
       </header>
 
@@ -1092,7 +1094,7 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
           </dl>
         </div>
 
-        <a class="btn btn-white btn-block" id="sim-cta" href="https://wa.me/573023104354?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20HomeBridge%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Quiero asesoría con esta simulación</a>
+        <a class="btn btn-white btn-block" id="sim-cta" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20solicitar%20asesor%C3%ADa%20financiera." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Solicitar asesoría financiera por WhatsApp</a>
         <p class="sim-note">Simulación indicativa: no es una oferta ni aprobación de crédito. Las tasas de banco son de referencia («desde») y dependen de tu perfil y del estudio de crédito de cada entidad; también puedes escribir otra tasa. La cuota no incluye seguros ni otros costos del crédito.</p>
       </div>
 
@@ -1129,7 +1131,7 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
         <p class="tag">Cómo funciona</p>
         <h2 id="como-title">Sin prisa, <span class="grad-dark">paso a paso.</span></h2>
         <p>Un camino claro: siempre sabrás qué sigue, cuándo y por qué.</p>
-        <a class="btn btn-dark" href="#contacto">Empezar cuando quieras <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-dark" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20empezar%3A%20te%20cuento%20qu%C3%A9%20estoy%20buscando." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Empezar cuando quieras</a>
       </header>
       <ol class="steps">
         <li class="step reveal"><span class="step-num" aria-hidden="true">01</span><div><h3>Cuéntame qué buscas</h3><p>Escríbeme por WhatsApp o llena el formulario con lo que necesitas.</p></div></li>
@@ -1171,7 +1173,7 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
         </ul>
 
         <div class="about-actions">
-          <a class="btn btn-dark" href="#contacto">Hablemos <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-dark" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20hablar%20con%20un%20asesor." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Hablemos</a>
           <a class="btn btn-line" href="https://www.instagram.com/inmobiliariabosch/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> @inmobiliariabosch</a>
         </div>
       </div>
@@ -1207,7 +1209,7 @@ html[data-tarjetas="soft"] .b:hover { box-shadow: var(--cl-sh-h); }
           <p>Estoy actualizando esta sección. Mientras tanto, encuentra las propiedades disponibles y las novedades en nuestro perfil de Instagram.</p>
           <div class="ig-actions">
             <a class="btn btn-lime" href="https://www.instagram.com/inmobiliariabosch/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> @inmobiliariabosch</a>
-            <a class="btn btn-ghost" href="#contacto" data-interest="Ver propiedades disponibles">Pedir opciones <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="https://wa.me/573023104354?text=Hola%20HomeBridge%20%F0%9F%91%8B%2C%20quiero%20ver%20opciones%20de%20propiedades%20disponibles." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir opciones</a>
           </div>
         </div>
       </div>
@@ -1784,10 +1786,16 @@ window.BANCOS = {
     var tasaTxt = chosenBank
       ? "tasa de referencia de " + chosenBank.banco + " (" + fmtRate.format(rate) + "% E.A.)"
       : "tasa de " + rate.toLocaleString(SIM.locale) + "% efectivo anual";
+    // Tipo de crédito elegido en el panel de bancos (si el panel está visible).
+    var creditoTxt = "";
+    if (BANCOS && banksBox && !banksBox.hidden) {
+      var tipoIn = $('input[name="b-tipo"]:checked', banksBox), visIn = $('input[name="b-vis"]:checked', banksBox);
+      if (tipoIn) creditoTxt = "tipo de crédito " + tipoIn.nextElementSibling.textContent + (visIn ? " (" + visIn.nextElementSibling.textContent + ")" : "") + ", ";
+    }
     simCta.setAttribute("href", waUrl(
-      "Hola, hice una simulación en la página de HomeBridge: inmueble de " + fmtMoney.format(value) +
+      "Hola HomeBridge 👋, quiero solicitar asesoría financiera. Hice esta simulación: " + creditoTxt + "inmueble de " + fmtMoney.format(value) +
       ", financiando " + fmtMoney.format(loan) + " (" + fmtPct.format(pct) + "%) a " + years + " años (" + years * 12 +
-      " meses), " + tasaTxt + ". Cuota estimada: " + fmtMoney.format(pay) + ". Quiero asesoría."
+      " meses), " + tasaTxt + ". Cuota mensual estimada: " + fmtMoney.format(pay) + "."
     ));
   }
 
@@ -1978,7 +1986,7 @@ window.BANCOS = {
   var phoneInput = $("#f-phone"), cityInput = $("#f-city");
   var interest = $("#f-interest"), message = $("#f-message");
 
-  // Los botones "Consultar…" preseleccionan el interés del formulario.
+  // Los botones con data-interest preseleccionan el interés del formulario.
   $$("[data-interest]").forEach(function (el) {
     el.addEventListener("click", function () {
       var value = el.getAttribute("data-interest");
@@ -2081,12 +2089,12 @@ window.BANCOS = {
     if (feats.children.length) body.appendChild(feats);
 
     var cta = el("a", "btn btn-dark prop-cta");
-    cta.href = waUrl("Hola, me interesa esta propiedad: " + p.titulo + (p.ubicacion ? " (" + p.ubicacion + ")" : "") + ". ¿Me das más información?");
+    cta.href = waUrl("Hola HomeBridge 👋, quiero agendar una visita para la propiedad " + p.titulo + (p.ubicacion ? " (" + p.ubicacion + ")" : "") + " con un asesor.");
     cta.target = "_blank";
     cta.rel = "noopener";
     cta.appendChild(svgIcon("i-whatsapp"));
-    cta.appendChild(document.createTextNode(" Consultar"));
-    cta.setAttribute("aria-label", "Consultar: " + p.titulo);
+    cta.appendChild(document.createTextNode(" Agendar visita"));
+    cta.setAttribute("aria-label", "Agendar visita por WhatsApp: " + p.titulo);
     body.appendChild(cta);
     if (p.enlace) {
       var more = el("a", "prop-link", "Ver publicación en Instagram");
