@@ -603,6 +603,7 @@ function Modal({ open, onClose, title, subtitle, children, footer, size = 'max-w
 const btn = {
   primary: 'inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
   secondary: 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+  dangerOutline: 'inline-flex items-center justify-center gap-2 rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-medium text-rose-700 shadow-sm hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2',
   danger: 'inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2',
 };
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20';
@@ -616,7 +617,7 @@ const clienteVacio = () => ({
   fechaEntrega: '', valorInmueble: '', valorFinanciar: '', estado: ESTADO_POR_DEFECTO, observacion: '',
 });
 
-function ClienteForm({ open, initial, clientes, proyectos, onCancel, onSave }) {
+function ClienteForm({ open, initial, clientes, proyectos, onCancel, onSave, onDelete }) {
   const [form, setForm] = useState(clienteVacio);
   const [errors, setErrors] = useState({});
 
@@ -690,6 +691,11 @@ function ClienteForm({ open, initial, clientes, proyectos, onCancel, onSave }) {
       subtitle={initial ? initial.nombre : 'Registra un nuevo cliente en el seguimiento.'}
       footer={
         <>
+          {initial && onDelete && (
+            <button type="button" className={`${btn.dangerOutline} sm:mr-auto`} onClick={() => onDelete(initial)}>
+              <Trash2 className="h-4 w-4" />Eliminar cliente
+            </button>
+          )}
           <button type="button" className={btn.secondary} onClick={onCancel}>Cancelar</button>
           <button type="submit" form="cliente-form" className={btn.primary}>{initial ? 'Guardar cambios' : 'Crear cliente'}</button>
         </>
@@ -1343,12 +1349,12 @@ export default function DashboardCreditos() {
                       </button>
                     </th>
                   ))}
-                  <th scope="col" className="px-4 py-3 text-right font-semibold text-slate-600">Acciones</th>
+                  <th scope="col" className="sticky right-0 z-10 border-l border-slate-200 bg-slate-50 px-3 py-3 text-right font-semibold text-slate-600">Acciones</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {pagina.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50/80">
+                  <tr key={c.id} className="group hover:bg-slate-50">
                     <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-600">{formatDate(c.fechaRegistro)}</td>
                     <td className="px-4 py-3">
                       <p className="whitespace-nowrap font-medium text-slate-900">{c.nombre}</p>
@@ -1364,10 +1370,10 @@ export default function DashboardCreditos() {
                     <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums font-medium text-slate-900">{formatMoney(c.valorFinanciar)}</td>
                     <td className="px-4 py-3"><EstadoBadge estado={c.estado} /></td>
                     <td className="max-w-[240px] px-4 py-3 text-slate-600"><p className="line-clamp-2 text-xs" title={c.observacion}>{c.observacion || <span className="text-slate-400">—</span>}</p></td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right">
+                    <td className="sticky right-0 whitespace-nowrap border-l border-slate-200 bg-white px-2 py-3 text-right group-hover:bg-slate-50">
                       <div className="inline-flex gap-1">
                         <button type="button" onClick={() => abrirEditar(c)} className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-600" aria-label={`Editar ${c.nombre}`} title="Editar"><Pencil className="h-4 w-4" /></button>
-                        <button type="button" onClick={() => setToDelete(c)} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600" aria-label={`Eliminar ${c.nombre}`} title="Eliminar"><Trash2 className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => setToDelete(c)} className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 hover:text-rose-700" aria-label={`Eliminar ${c.nombre}`} title="Eliminar"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -1431,6 +1437,11 @@ export default function DashboardCreditos() {
           setEditing(null);
         }}
         onSave={guardarCliente}
+        onDelete={(c) => {
+          setFormOpen(false);
+          setEditing(null);
+          setToDelete(c);
+        }}
       />
 
       <ImportModal open={importOpen} onClose={() => setImportOpen(false)} onImport={importar} />
